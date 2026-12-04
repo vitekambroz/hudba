@@ -1,0 +1,51 @@
+{% extends 'katalog/base.html' %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1>Seznam hudebníků</h1>
+    <a href="{% url 'hudebnik_novy' %}" class="btn btn-primary">+ Přidat hudebníka</a>
+</div>
+
+<form method="get" class="row g-2 mb-4">
+    <div class="col-md-5">
+        <input type="text" name="q" value="{{ q }}" class="form-control" placeholder="Hledat podle jména...">
+    </div>
+    <div class="col-md-4">
+        <select name="zanr" class="form-select">
+            <option value="">-- Všechny žánry --</option>
+            {% for z in zanry %}
+                <option value="{{ z }}" {% if z == vybrany_zanr %}selected{% endif %}>{{ z }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="col-md-3">
+        <button type="submit" class="btn btn-outline-secondary">Filtrovat</button>
+        {% if q or vybrany_zanr %}
+            <a href="{% url 'hudebnik_seznam' %}" class="btn btn-link">Zrušit</a>
+        {% endif %}
+    </div>
+</form>
+
+{% if hudebnici %}
+    <table class="table table-striped bg-white shadow-sm">
+        <thead>
+            <tr>
+                <th>Jméno</th>
+                <th>Žánr</th>
+                <th>Počet písní</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for h in hudebnici %}
+                <tr>
+                    <td><a href="{% url 'hudebnik_detail' h.pk %}">{{ h.jmeno }}</a></td>
+                    <td>{{ h.zanr }}</td>
+                    <td>{{ h.pocet_pisni }}</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% else %}
+    <div class="alert alert-info">Zatím zde nejsou žádní hudebníci (nebo neodpovídají filtru).</div>
+{% endif %}
+{% endblock %}

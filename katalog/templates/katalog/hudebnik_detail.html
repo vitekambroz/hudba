@@ -1,0 +1,59 @@
+{% extends 'katalog/base.html' %}
+
+{% block content %}
+<div class="card mb-4 shadow-sm">
+    <div class="card-body">
+        <div class="d-flex justify-content-between align-items-start">
+            <div>
+                <h1 class="card-title">{{ hudebnik.jmeno }}</h1>
+                <p class="text-muted mb-2"><strong>Žánr:</strong> {{ hudebnik.zanr }} | <strong>Rok založení:</strong> {{ hudebnik.rok_zalozeni }}</p>
+            </div>
+            <div>
+                <a href="{% url 'hudebnik_upravit' hudebnik.pk %}" class="btn btn-sm btn-warning">Upravit</a>
+                <a href="{% url 'hudebnik_smazat' hudebnik.pk %}" class="btn btn-sm btn-danger">Smazat</a>
+            </div>
+        </div>
+        {% if hudebnik.popis %}
+            <p class="mt-3">{{ hudebnik.popis|linebreaksbr }}</p>
+        {% endif %}
+    </div>
+</div>
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h3 class="mb-0">Písně</h3>
+        <small class="text-muted">Celková délka všech písní: <strong>{{ celkova_delka }}</strong></small>
+    </div>
+    <a href="{% url 'pisen_nova' hudebnik.pk %}" class="btn btn-success btn-sm">+ Přidat píseň</a>
+</div>
+
+{% if hudebnik.pisne.all %}
+    <table class="table table-bordered bg-white shadow-sm">
+        <thead>
+            <tr>
+                <th>Název</th>
+                <th>Délka</th>
+                <th>Rok vydání</th>
+                <th>Akce</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for pisen in hudebnik.pisne.all %}
+                <tr>
+                    <td>{{ pisen.nazev }}</td>
+                    <td>{{ pisen.delka_format }}</td>
+                    <td>{{ pisen.rok_vydani }}</td>
+                    <td>
+                        <a href="{% url 'pisen_upravit' hudebnik.pk pisen.pk %}" class="btn btn-sm btn-outline-warning">Upravit</a>
+                        <a href="{% url 'pisen_smazat' hudebnik.pk pisen.pk %}" class="btn btn-sm btn-outline-danger">Smazat</a>
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% else %}
+    <p class="text-muted">Zatím žádné písně.</p>
+{% endif %}
+
+<a href="{% url 'hudebnik_seznam' %}" class="btn btn-secondary mt-3">← Zpět na seznam hudebníků</a>
+{% endblock %}

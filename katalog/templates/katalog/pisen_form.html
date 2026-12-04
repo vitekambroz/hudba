@@ -1,0 +1,13 @@
+{% extends 'katalog/base.html' %}
+
+{% block content %}
+<h1>{{ nadpis }}</h1>
+<form method="post" class="card p-4 shadow-sm bg-white mt-3">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <div>
+        <button type="submit" class="btn btn-primary">Uložit</button>
+        <a href="{% url 'hudebnik_detail' hudebnik.pk %}" class="btn btn-secondary">Zpět na hudebníka</a>
+    </div>
+</form>
+{% endblock %}
